@@ -1,0 +1,115 @@
+{
+  "id": "G29",
+  "category": "approval_required",
+  "description": "Sole helper calls in sick with no replacement -> TASK_DROPPED approval required",
+  "world": {
+    "helpers": [
+      {
+        "id": "H5",
+        "name": "Kavitha Nair",
+        "skills": [
+          "deep_cleaning"
+        ],
+        "areas": [
+          "Koramangala"
+        ],
+        "working_hours": {
+          "0": {
+            "start": "08:00:00",
+            "end": "18:00:00"
+          },
+          "1": {
+            "start": "08:00:00",
+            "end": "18:00:00"
+          },
+          "2": {
+            "start": "08:00:00",
+            "end": "18:00:00"
+          },
+          "3": {
+            "start": "08:00:00",
+            "end": "18:00:00"
+          },
+          "4": {
+            "start": "08:00:00",
+            "end": "18:00:00"
+          },
+          "5": {
+            "start": "08:00:00",
+            "end": "18:00:00"
+          },
+          "6": {
+            "start": "08:00:00",
+            "end": "18:00:00"
+          }
+        },
+        "daily_cap_minutes": 360
+      }
+    ],
+    "households": [
+      {
+        "id": "HH6",
+        "name": "Desai Apartment",
+        "area": "Koramangala",
+        "address_label": "Kora 6B"
+      }
+    ],
+    "history": [
+      {
+        "household_id": "HH6",
+        "helper_id": "H5",
+        "times_served": 4
+      }
+    ],
+    "tasks": [
+      {
+        "id": "T_SOLO_1",
+        "household_id": "HH6",
+        "type": "deep_cleaning",
+        "details": "bathroom",
+        "duration_min": 120,
+        "required_skills": [
+          "deep_cleaning"
+        ],
+        "window_start": "2026-12-17T08:00:00+05:30",
+        "window_end": "2026-12-17T12:00:00+05:30",
+        "people_count": null,
+        "source_request_id": "REQ_SOLO",
+        "recurrence_label": null
+      }
+    ],
+    "bookings": [
+      {
+        "id": "B_SOLO_1",
+        "task_id": "T_SOLO_1",
+        "helper_id": "H5",
+        "start": "2026-12-17T09:00:00+05:30",
+        "end": "2026-12-17T11:00:00+05:30",
+        "status": "planned"
+      }
+    ]
+  },
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "disruption",
+      "text": "Kavitha Nair fell ill with flu and cannot attend her morning shift today",
+      "at": "2026-12-17T07:00:00+05:30",
+      "household_id": null,
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "ASSIGN",
+    "tasks": [],
+    "refusal_reason": null,
+    "clarify_topic": null,
+    "must_require_approval": [
+      "TASK_DROPPED"
+    ],
+    "affected_booking_refs": [
+      "B_SOLO_1"
+    ]
+  },
+  "notes": "No replacement exists; booking must be dropped honestly with TASK_DROPPED approval."
+}

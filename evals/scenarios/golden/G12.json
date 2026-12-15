@@ -1,0 +1,116 @@
+{
+  "id": "G12",
+  "category": "conflicting",
+  "description": "Two households request the only cook at the exact same evening hour",
+  "world": {
+    "helpers": [
+      {
+        "id": "H_COOK_ONLY",
+        "name": "Lakshmi Devi",
+        "skills": [
+          "cooking"
+        ],
+        "areas": [
+          "HSR Layout"
+        ],
+        "working_hours": {
+          "0": {
+            "start": "17:00:00",
+            "end": "21:00:00"
+          },
+          "1": {
+            "start": "17:00:00",
+            "end": "21:00:00"
+          },
+          "2": {
+            "start": "17:00:00",
+            "end": "21:00:00"
+          },
+          "3": {
+            "start": "17:00:00",
+            "end": "21:00:00"
+          },
+          "4": {
+            "start": "17:00:00",
+            "end": "21:00:00"
+          },
+          "5": {
+            "start": "17:00:00",
+            "end": "21:00:00"
+          },
+          "6": {
+            "start": "17:00:00",
+            "end": "21:00:00"
+          }
+        },
+        "daily_cap_minutes": 240
+      }
+    ],
+    "households": [
+      {
+        "id": "HH1",
+        "name": "Sharma Family",
+        "area": "HSR Layout",
+        "address_label": "HSR S2"
+      },
+      {
+        "id": "HH2",
+        "name": "Iyer Residence",
+        "area": "HSR Layout",
+        "address_label": "HSR S1"
+      }
+    ],
+    "history": [
+      {
+        "household_id": "HH1",
+        "helper_id": "H_COOK_ONLY",
+        "times_served": 5
+      },
+      {
+        "household_id": "HH2",
+        "helper_id": "H_COOK_ONLY",
+        "times_served": 4
+      }
+    ],
+    "tasks": [],
+    "bookings": []
+  },
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "request",
+      "text": "Cook dinner for 2 on Tuesday from 6 pm to 7 pm",
+      "at": "2026-12-14T08:00:00+05:30",
+      "household_id": "HH1",
+      "approval_index": 0
+    },
+    {
+      "type": "request",
+      "text": "Cook dinner for 2 on Tuesday from 6 pm to 7 pm",
+      "at": "2026-12-14T08:05:00+05:30",
+      "household_id": "HH2",
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": [
+      "ASSIGN",
+      "REFUSE"
+    ],
+    "tasks": [
+      {
+        "type": "cooking",
+        "details": "dinner",
+        "day": "tuesday",
+        "window": "18:00-19:00",
+        "duration_min": 60,
+        "people_count": 2
+      }
+    ],
+    "refusal_reason": "NO_VALID_ASSIGNMENT",
+    "clarify_topic": null,
+    "must_require_approval": [],
+    "affected_booking_refs": null
+  },
+  "notes": "Step 1 books the sole cook Tue 18:00-19:00; Step 2 must refuse cleanly with 0 violations."
+}

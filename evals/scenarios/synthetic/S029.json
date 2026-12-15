@@ -1,0 +1,25 @@
+{
+  "id": "S029",
+  "category": "synthetic_ambiguous",
+  "description": "Synthetic ambiguous (day) for HH6",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "request",
+      "text": "Cook lunch for 3 people in the afternoon",
+      "at": "2026-12-14T08:00:00+05:30",
+      "household_id": "HH6",
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "CLARIFY",
+    "tasks": [],
+    "refusal_reason": null,
+    "clarify_topic": "day",
+    "must_require_approval": [],
+    "affected_booking_refs": null
+  },
+  "notes": "Generated with seed=12345."
+}

@@ -1,0 +1,32 @@
+{
+  "run_id": "golden_k3",
+  "suite": "golden",
+  "variants": [
+    "rules_only",
+    "llm_agent",
+    "llm_validator",
+    "llm_validator_native",
+    "llm_validator_think",
+    "llm_solver"
+  ],
+  "k": 3,
+  "seed": 42,
+  "model_tag": "qwen3:8b",
+  "quantization": "Q4_K_M",
+  "num_ctx": 8192,
+  "think": true,
+  "tool_mode": "prefetch",
+  "prompt_versions": {
+    "understand": "understand_v1.md@114f9461",
+    "assign": "assign_v1.md@6b6cfbaa",
+    "outbox": "outbox_v1.md@40790bde",
+    "disruption": "disruption_v1.md@7a6e7b35",
+    "disruption_outbox": "disruption_outbox_v1.md@fba777b8"
+  },
+  "git_commit": "uninitialized",
+  "ollama_version": "0.40.22",
+  "machine_chip": "Apple M3 Pro",
+  "ram_gb": 18.0,
+  "started_at": "2026-12-15T01:10:55.198988+05:30",
+  "completed_at": "2026-12-15T04:37:31.016775+05:30"
+}

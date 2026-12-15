@@ -1,0 +1,34 @@
+{
+  "id": "S183",
+  "category": "synthetic_english",
+  "description": "Synthetic synthetic_english: cleaning for HH6 on wednesday afternoon",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "request",
+      "text": "Clean the kitchen on Wednesday afternoon",
+      "at": "2026-12-14T08:00:00+05:30",
+      "household_id": "HH6",
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "ASSIGN",
+    "tasks": [
+      {
+        "type": "cleaning",
+        "details": "kitchen",
+        "day": "wednesday",
+        "window": "12:00-16:00",
+        "duration_min": 60,
+        "people_count": null
+      }
+    ],
+    "refusal_reason": null,
+    "clarify_topic": null,
+    "must_require_approval": [],
+    "affected_booking_refs": null
+  },
+  "notes": "Generated with seed=12345."
+}

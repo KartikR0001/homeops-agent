@@ -1,0 +1,27 @@
+{
+  "id": "G23",
+  "category": "disruption",
+  "description": "Helper sick all day Monday (Priya S, affects B_SEED_1 only)",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "disruption",
+      "text": "Priya S has high fever and cannot work today",
+      "at": "2026-12-14T07:00:00+05:30",
+      "household_id": null,
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "ASSIGN",
+    "tasks": [],
+    "refusal_reason": null,
+    "clarify_topic": null,
+    "must_require_approval": [],
+    "affected_booking_refs": [
+      "B_SEED_1"
+    ]
+  },
+  "notes": "Only B_SEED_1 (Mon 08:30-09:30) is affected; 0 churn; continuity replacement H9 needs no approval."
+}

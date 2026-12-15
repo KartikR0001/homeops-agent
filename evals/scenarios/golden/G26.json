@@ -1,0 +1,27 @@
+{
+  "id": "G26",
+  "category": "disruption",
+  "description": "Household cancels Wednesday evening booking (Reddy Villa, B_SEED_4)",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "disruption",
+      "text": "Reddy Villa is travelling out of town and wants to cancel Wednesday evening cooking",
+      "at": "2026-12-16T10:00:00+05:30",
+      "household_id": null,
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "ASSIGN",
+    "tasks": [],
+    "refusal_reason": null,
+    "clarify_topic": null,
+    "must_require_approval": [],
+    "affected_booking_refs": [
+      "B_SEED_4"
+    ]
+  },
+  "notes": "Cancels B_SEED_4 only; other 5 seeded bookings remain frozen (churn 0)."
+}

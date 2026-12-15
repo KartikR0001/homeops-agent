@@ -1,0 +1,36 @@
+{
+  "id": "S092",
+  "category": "synthetic_english",
+  "description": "Synthetic synthetic_english: ironing for HH3 on saturday morning",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "request",
+      "text": "Iron clothes on Saturday morning",
+      "at": "2026-12-14T08:00:00+05:30",
+      "household_id": "HH3",
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "ASSIGN",
+    "tasks": [
+      {
+        "type": "ironing",
+        "details": null,
+        "day": "saturday",
+        "window": "08:00-12:00",
+        "duration_min": 45,
+        "people_count": null
+      }
+    ],
+    "refusal_reason": null,
+    "clarify_topic": null,
+    "must_require_approval": [
+      "NEW_HELPER_FOR_HOUSEHOLD"
+    ],
+    "affected_booking_refs": null
+  },
+  "notes": "Generated with seed=12345."
+}

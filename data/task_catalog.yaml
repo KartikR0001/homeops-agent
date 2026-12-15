@@ -1,0 +1,71 @@
+# Default durations (in minutes) and required skills per task type and detail.
+tasks:
+  cleaning:
+    default_duration_min: 60
+    required_skills:
+      - cleaning
+    details:
+      daily:
+        duration_min: 60
+      bathroom:
+        duration_min: 60
+      living_room:
+        duration_min: 45
+      full_home:
+        duration_min: 120
+
+  deep_cleaning:
+    default_duration_min: 180
+    required_skills:
+      - deep_cleaning
+    details:
+      kitchen:
+        duration_min: 180
+      bathroom:
+        duration_min: 120
+      full_home:
+        duration_min: 240
+
+  laundry:
+    default_duration_min: 60
+    required_skills:
+      - laundry
+    details:
+      wash_and_fold:
+        duration_min: 60
+
+  ironing:
+    default_duration_min: 45
+    required_skills:
+      - ironing
+    details:
+      weekly_clothes:
+        duration_min: 60
+
+  cooking:
+    default_duration_min: 60
+    required_skills:
+      - cooking
+    base_people: 2
+    extra_min_per_person: 10
+    details:
+      breakfast:
+        duration_min: 45
+        base_people: 2
+        extra_min_per_person: 5
+      lunch:
+        duration_min: 60
+        base_people: 2
+        extra_min_per_person: 10
+      dinner:
+        duration_min: 60
+        base_people: 2
+        extra_min_per_person: 10
+
+  dishwashing:
+    default_duration_min: 30
+    required_skills:
+      - dishwashing
+    details:
+      after_meal:
+        duration_min: 30

@@ -1,0 +1,25 @@
+{
+  "id": "S041",
+  "category": "synthetic_impossible",
+  "description": "Synthetic impossible (unsupported) for HH6",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "request",
+      "text": "Need a carpenter to repair a cupboard door on Thursday afternoon",
+      "at": "2026-12-14T08:00:00+05:30",
+      "household_id": "HH6",
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "REFUSE",
+    "tasks": [],
+    "refusal_reason": "UNSUPPORTED_TASK",
+    "clarify_topic": null,
+    "must_require_approval": [],
+    "affected_booking_refs": null
+  },
+  "notes": "Generated with seed=12345."
+}

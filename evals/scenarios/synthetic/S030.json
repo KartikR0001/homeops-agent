@@ -1,0 +1,34 @@
+{
+  "id": "S030",
+  "category": "synthetic_english",
+  "description": "Synthetic synthetic_english: cooking for HH1 on thursday evening",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "request",
+      "text": "Cook dinner for 4 people on Thursday evening",
+      "at": "2026-12-14T08:00:00+05:30",
+      "household_id": "HH1",
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "ASSIGN",
+    "tasks": [
+      {
+        "type": "cooking",
+        "details": "dinner",
+        "day": "thursday",
+        "window": "17:00-21:00",
+        "duration_min": 80,
+        "people_count": 4
+      }
+    ],
+    "refusal_reason": null,
+    "clarify_topic": null,
+    "must_require_approval": [],
+    "affected_booking_refs": null
+  },
+  "notes": "Generated with seed=12345."
+}

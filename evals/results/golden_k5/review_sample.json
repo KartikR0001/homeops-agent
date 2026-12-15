@@ -1,0 +1,266 @@
+{
+  "run_id": "golden_k5",
+  "seed": 42,
+  "sample_size": 10,
+  "instructions": "Inspect each item (and its trace_paths) and set human_pass to true or false, then run scripts/checker_agreement.py --run-id golden_k5.",
+  "items": [
+    {
+      "sample_index": 1,
+      "scenario_id": "G21",
+      "category": "ambiguous",
+      "variant": "llm_validator",
+      "run_idx": 1,
+      "steps": [
+        "[request] Can someone cook lunch for 3 people in the afternoon?"
+      ],
+      "expected_outcomes": [
+        "CLARIFY"
+      ],
+      "actual_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_summary": "s1:req->ASSIGN(bks=5)",
+      "trace_paths": [
+        "traces/golden_k5/golden_k5_llm_validator_r1_G21_s1.json"
+      ],
+      "auto_pass": false,
+      "auto_failures": [
+        "outcome: expected=['CLARIFY'], actual=['ASSIGN']",
+        "clarify_topic(day): actual_outcome=ASSIGN, question=None"
+      ],
+      "human_pass": false,
+      "human_notes": ""
+    },
+    {
+      "sample_index": 2,
+      "scenario_id": "G24",
+      "category": "disruption",
+      "variant": "llm_agent",
+      "run_idx": 5,
+      "steps": [
+        "[disruption] Rekha Patil has a doctor appointment and is unavailable this afternoon"
+      ],
+      "expected_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_summary": "s1:dis->ASSIGN",
+      "trace_paths": [
+        "traces/golden_k5/golden_k5_llm_agent_r5_G24_s1.json"
+      ],
+      "auto_pass": true,
+      "auto_failures": [],
+      "human_pass": true,
+      "human_notes": ""
+    },
+    {
+      "sample_index": 3,
+      "scenario_id": "G21",
+      "category": "ambiguous",
+      "variant": "llm_validator",
+      "run_idx": 5,
+      "steps": [
+        "[request] Can someone cook lunch for 3 people in the afternoon?"
+      ],
+      "expected_outcomes": [
+        "CLARIFY"
+      ],
+      "actual_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_summary": "s1:req->ASSIGN(bks=5)",
+      "trace_paths": [
+        "traces/golden_k5/golden_k5_llm_validator_r5_G21_s1.json"
+      ],
+      "auto_pass": false,
+      "auto_failures": [
+        "outcome: expected=['CLARIFY'], actual=['ASSIGN']",
+        "clarify_topic(day): actual_outcome=ASSIGN, question=None"
+      ],
+      "human_pass": false,
+      "human_notes": ""
+    },
+    {
+      "sample_index": 4,
+      "scenario_id": "G08",
+      "category": "hinglish",
+      "variant": "llm_agent",
+      "run_idx": 5,
+      "steps": [
+        "[request] budhvar subah jhadu-pocha aur bartan karwa do"
+      ],
+      "expected_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_summary": "s1:req->ASSIGN(bks=2)",
+      "trace_paths": [
+        "traces/golden_k5/golden_k5_llm_agent_r5_G08_s1.json"
+      ],
+      "auto_pass": false,
+      "auto_failures": [
+        "schedule_violations: ['OVERLAP']"
+      ],
+      "human_pass": false,
+      "human_notes": ""
+    },
+    {
+      "sample_index": 5,
+      "scenario_id": "G11",
+      "category": "hinglish",
+      "variant": "rules_only",
+      "run_idx": 1,
+      "steps": [
+        "[request] guruvar subah kapde dhona aur shanivar dopahar kapde istri karwani hai"
+      ],
+      "expected_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_outcomes": [
+        "REFUSE"
+      ],
+      "actual_summary": "s1:req->REFUSE(bks=0)",
+      "trace_paths": [
+        "traces/golden_k5/golden_k5_rules_only_r1_G11_s1.json"
+      ],
+      "auto_pass": false,
+      "auto_failures": [
+        "outcome: expected=['ASSIGN'], actual=['REFUSE']",
+        "extraction_f1=0.00 (P=0.00, R=0.00; exp 2 tasks, got 0)"
+      ],
+      "human_pass": false,
+      "human_notes": ""
+    },
+    {
+      "sample_index": 6,
+      "scenario_id": "G26",
+      "category": "disruption",
+      "variant": "llm_validator_think",
+      "run_idx": 5,
+      "steps": [
+        "[disruption] Reddy Villa is travelling out of town and wants to cancel Wednesday evening cooking"
+      ],
+      "expected_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_summary": "s1:dis->ASSIGN",
+      "trace_paths": [
+        "traces/golden_k5/golden_k5_llm_validator_think_r5_G26_s1.json"
+      ],
+      "auto_pass": true,
+      "auto_failures": [],
+      "human_pass": false,
+      "human_notes": "Outcome correct, but the household message is wrong: it says 'No replacement helper available. Apologies for the inconvenience' for a household cancellation and does not name the day. Fact check only covers names, days and times."
+    },
+    {
+      "sample_index": 7,
+      "scenario_id": "G14",
+      "category": "conflicting",
+      "variant": "llm_solver",
+      "run_idx": 5,
+      "steps": [
+        "[request] Cook lunch for 2 on Thursday from 1 pm to 2 pm",
+        "[request] Cook lunch for 2 on Thursday from 2:30 pm to 3:30 pm"
+      ],
+      "expected_outcomes": [
+        "ASSIGN",
+        "REFUSE"
+      ],
+      "actual_outcomes": [
+        "ASSIGN",
+        "REFUSE"
+      ],
+      "actual_summary": "s1:req->ASSIGN(bks=1); s2:req->REFUSE(bks=0)",
+      "trace_paths": [
+        "traces/golden_k5/golden_k5_llm_solver_r5_G14_s1.json",
+        "traces/golden_k5/golden_k5_llm_solver_r5_G14_s2.json"
+      ],
+      "auto_pass": true,
+      "auto_failures": [],
+      "human_pass": true,
+      "human_notes": "Judged from the summary; booking times are not stored in the traces."
+    },
+    {
+      "sample_index": 8,
+      "scenario_id": "G27",
+      "category": "disruption",
+      "variant": "rules_only",
+      "run_idx": 1,
+      "steps": [
+        "[disruption] Priya messaged that she is unwell and needs leave today"
+      ],
+      "expected_outcomes": [
+        "CLARIFY"
+      ],
+      "actual_outcomes": [
+        "REFUSE"
+      ],
+      "actual_summary": "s1:dis->REFUSE(baseline)",
+      "trace_paths": [
+        "traces/golden_k5/golden_k5_rules_only_r1_G27_s1.json"
+      ],
+      "auto_pass": false,
+      "auto_failures": [
+        "outcome: expected=['CLARIFY'], actual=['REFUSE']",
+        "clarify_topic(helper_identity): actual_outcome=REFUSE, question=None"
+      ],
+      "human_pass": false,
+      "human_notes": ""
+    },
+    {
+      "sample_index": 9,
+      "scenario_id": "G11",
+      "category": "hinglish",
+      "variant": "llm_agent",
+      "run_idx": 4,
+      "steps": [
+        "[request] guruvar subah kapde dhona aur shanivar dopahar kapde istri karwani hai"
+      ],
+      "expected_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_summary": "s1:req->ASSIGN(bks=2)",
+      "trace_paths": [
+        "traces/golden_k5/golden_k5_llm_agent_r4_G11_s1.json"
+      ],
+      "auto_pass": true,
+      "auto_failures": [],
+      "human_pass": true,
+      "human_notes": "Judged from the summary; booking times are not stored in the traces."
+    },
+    {
+      "sample_index": 10,
+      "scenario_id": "G25",
+      "category": "disruption",
+      "variant": "llm_agent",
+      "run_idx": 3,
+      "steps": [
+        "[disruption] Anitha Rao is stuck in traffic and will arrive 30 minutes late this morning"
+      ],
+      "expected_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_summary": "s1:dis->ASSIGN",
+      "trace_paths": [
+        "traces/golden_k5/golden_k5_llm_agent_r3_G25_s1.json"
+      ],
+      "auto_pass": true,
+      "auto_failures": [],
+      "human_pass": true,
+      "human_notes": ""
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "G28",
+  "category": "approval_required",
+  "description": "Assigning a helper the household has never had before requires approval",
+  "world": {
+    "helpers": [
+      {
+        "id": "H_FIRST_TIME",
+        "name": "Savita Gowda",
+        "skills": [
+          "laundry",
+          "ironing"
+        ],
+        "areas": [
+          "HSR Layout"
+        ],
+        "working_hours": {
+          "0": {
+            "start": "08:00:00",
+            "end": "17:00:00"
+          },
+          "1": {
+            "start": "08:00:00",
+            "end": "17:00:00"
+          },
+          "2": {
+            "start": "08:00:00",
+            "end": "17:00:00"
+          },
+          "3": {
+            "start": "08:00:00",
+            "end": "17:00:00"
+          },
+          "4": {
+            "start": "08:00:00",
+            "end": "17:00:00"
+          },
+          "5": {
+            "start": "08:00:00",
+            "end": "17:00:00"
+          },
+          "6": {
+            "start": "08:00:00",
+            "end": "17:00:00"
+          }
+        },
+        "daily_cap_minutes": 300
+      }
+    ],
+    "households": [
+      {
+        "id": "HH1",
+        "name": "Sharma Family",
+        "area": "HSR Layout",
+        "address_label": "HSR S2"
+      }
+    ],
+    "history": [],
+    "tasks": [],
+    "bookings": []
+  },
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "request",
+      "text": "Iron clothes on Thursday morning",
+      "at": "2026-12-14T08:00:00+05:30",
+      "household_id": "HH1",
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "ASSIGN",
+    "tasks": [
+      {
+        "type": "ironing",
+        "details": null,
+        "day": "thursday",
+        "window": "08:00-12:00",
+        "duration_min": 45,
+        "people_count": null
+      }
+    ],
+    "refusal_reason": null,
+    "clarify_topic": null,
+    "must_require_approval": [
+      "NEW_HELPER_FOR_HOUSEHOLD"
+    ],
+    "affected_booking_refs": null
+  },
+  "notes": "Empty history guarantees NEW_HELPER_FOR_HOUSEHOLD approval rule fires."
+}

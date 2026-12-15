@@ -1,0 +1,27 @@
+{
+  "id": "G25",
+  "category": "disruption",
+  "description": "Helper running 30 minutes late on Tuesday morning (Anitha Rao, B_SEED_3)",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "disruption",
+      "text": "Anitha Rao is stuck in traffic and will arrive 30 minutes late this morning",
+      "at": "2026-12-15T08:00:00+05:30",
+      "household_id": null,
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "ASSIGN",
+    "tasks": [],
+    "refusal_reason": null,
+    "clarify_topic": null,
+    "must_require_approval": [],
+    "affected_booking_refs": [
+      "B_SEED_3"
+    ]
+  },
+  "notes": "Shifts B_SEED_3 (09:00-10:00 -> 09:30-10:30) inside 08:00-12:00 window; 30m <= 2h -> 0 approvals."
+}

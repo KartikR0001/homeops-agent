@@ -1,0 +1,25 @@
+{
+  "id": "S011",
+  "category": "synthetic_ambiguous",
+  "description": "Synthetic ambiguous (day_or_time) for HH3",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "request",
+      "text": "Could someone iron clothes this week?",
+      "at": "2026-12-14T08:00:00+05:30",
+      "household_id": "HH3",
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "CLARIFY",
+    "tasks": [],
+    "refusal_reason": null,
+    "clarify_topic": "day_or_time",
+    "must_require_approval": [],
+    "affected_booking_refs": null
+  },
+  "notes": "Generated with seed=12345."
+}

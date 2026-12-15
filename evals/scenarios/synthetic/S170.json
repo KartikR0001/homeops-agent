@@ -1,0 +1,34 @@
+{
+  "id": "S170",
+  "category": "synthetic_hinglish",
+  "description": "Synthetic synthetic_hinglish: cooking for HH1 on saturday afternoon",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "request",
+      "text": "shanivar dopahar 5 logon ka dopahar ka khana banana hai",
+      "at": "2026-12-14T08:00:00+05:30",
+      "household_id": "HH1",
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "ASSIGN",
+    "tasks": [
+      {
+        "type": "cooking",
+        "details": "lunch",
+        "day": "saturday",
+        "window": "12:00-16:00",
+        "duration_min": 90,
+        "people_count": 5
+      }
+    ],
+    "refusal_reason": null,
+    "clarify_topic": null,
+    "must_require_approval": [],
+    "affected_booking_refs": null
+  },
+  "notes": "Generated with seed=12345."
+}

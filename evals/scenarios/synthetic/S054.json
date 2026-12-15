@@ -1,0 +1,27 @@
+{
+  "id": "S054",
+  "category": "synthetic_disruption",
+  "description": "Synthetic sick-day disruption for Lakshmi Devi affecting B_SEED_2",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "disruption",
+      "text": "Lakshmi Devi took emergency sick leave today",
+      "at": "2026-12-14T07:00:00+05:30",
+      "household_id": null,
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "ASSIGN",
+    "tasks": [],
+    "refusal_reason": null,
+    "clarify_topic": null,
+    "must_require_approval": [],
+    "affected_booking_refs": [
+      "B_SEED_2"
+    ]
+  },
+  "notes": "Generated with seed=12345."
+}

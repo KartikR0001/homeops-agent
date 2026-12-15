@@ -1,0 +1,25 @@
+{
+  "id": "S007",
+  "category": "synthetic_impossible",
+  "description": "Synthetic impossible (short_window) for HH3",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "request",
+      "text": "Deep clean the kitchen on Wednesday from 9 am to 10 am",
+      "at": "2026-12-14T08:00:00+05:30",
+      "household_id": "HH3",
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "REFUSE",
+    "tasks": [],
+    "refusal_reason": "IMPOSSIBLE_TIME",
+    "clarify_topic": null,
+    "must_require_approval": [],
+    "affected_booking_refs": null
+  },
+  "notes": "Generated with seed=12345."
+}
