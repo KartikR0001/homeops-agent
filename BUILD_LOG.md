@@ -101,7 +101,7 @@
 ## 2026-12-15 — FastAPI Backend, Web Console, Mobile App, Docker & Playwright
 
 ### What was built
-- Built the FastAPI backend in `api/main.py`, `api/schemas.py`, and `api/demo_client.py` exposing `POST /requests`, `GET /schedule`, `POST /disruptions`, `GET /approvals`, `POST /approvals/{id}/approve`, `POST /approvals/{id}/reject`, `GET /outbox`, `POST /demo/reset` (`DEMO_MODE=1` only), and `GET /health`, with origin-restricted CORS, sliding-window POST rate limiting, OpenAPI docs, and recorded Qwen3 replay fixtures in `tests/fixtures/llm/demo_replay.json`.
+- Built the FastAPI backend in `api/main.py`, `api/schemas.py`, and `api/demo_client.py` exposing `POST /requests`, `GET /schedule`, `POST /disruptions`, `GET /approvals`, `POST /approvals/{id}/approve`, `POST /approvals/{id}/reject`, `GET /outbox`, `POST /demo/reset` (`DEMO_MODE=1` only), and `GET /health`, with origin-restricted CORS, sliding-window POST rate limiting, OpenAPI docs, and saved example answers for the scripted demo in `tests/fixtures/llm/demo_replay.json`.
 - Built the single-page three-panel React + TypeScript + Vite console in `web/` (Household panel, weekly Schedule grid with household colors, striped `pending_approval`, highlighted changed bookings, and `churn: 0` badge, Ops panel with disruptions, plain-English approval queue, and outbox feed, plus the `"Play demo"` scripted story button and `"thinking..."` indicator).
 - Built the two-screen Expo React Native TypeScript app in `mobile/` (`HouseholdScreen` and `OpsScreen`).
 - Added `Dockerfile.api`, `web/Dockerfile`, updated `docker-compose.yml` (Postgres + API + Web reaching Ollama via `host.docker.internal`), and added Render (`DEMO_MODE=1`) + Vercel deploy notes in `README.md`.
@@ -135,8 +135,8 @@
 ### What was hard / gotchas
 - The first tracer matched too loosely (for example `100.0%` matched a `runs_completed` value of 1). It now matches percentages only to percentage metrics, small bare integers only to counts and config values, and skips per-probe raw values. Changing a README number by 0.1 now fails the trace (checked on a scratch copy for four edits).
 - The thinking variant had 19 `ReadTimeout` records out of 150, which is 19 of its 21 failures, so its lower score is mostly a client timeout effect.
-- Checker agreement is still `null`: the human review step has not been done.
-- `docs/demo.gif` could not be made: Playwright's bundled ffmpeg cannot write GIFs.
+- Checker agreement was `null` when the README was first written. The human review was done later in this phase (see the checker audit below).
+- Playwright's bundled ffmpeg cannot write GIFs, so `docs/demo.gif` was made later with a full ffmpeg install.
 - No agent, prompt, constraint or eval code was changed in this phase.
 - Checker audit (10 outputs from `golden_k5`, five passes and five failures, reviewed by hand and not blind): agreement 90.0% (9/10), Cohen's kappa 0.80. The one disagreement was G26 (household cancellation message). See `docs/KNOWN_ISSUES.md`.
 - `scripts/demo_sick_day.py` now supports `DEMO_MODE=1`, which uses scripted answers and gives identical output on repeat runs.
