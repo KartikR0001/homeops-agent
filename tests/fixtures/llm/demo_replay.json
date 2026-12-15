@@ -1,0 +1,97 @@
+{
+  "understand": {
+    "deep clean the kitchen saturday morning, laundry tuesdays and fridays, cook dinner for 4 on weekdays": {
+      "action": "submit_intents",
+      "intents": [
+        {
+          "type": "deep_cleaning",
+          "details": "kitchen",
+          "days": ["saturday"],
+          "time_word": "morning",
+          "people_count": null,
+          "duration_override": null
+        },
+        {
+          "type": "laundry",
+          "details": "",
+          "days": ["tuesday", "friday"],
+          "start_time": "08:00",
+          "end_time": "21:00",
+          "people_count": null,
+          "duration_override": null
+        },
+        {
+          "type": "cooking",
+          "details": "dinner",
+          "days": ["weekdays"],
+          "time_word": "evening",
+          "people_count": 4,
+          "duration_override": null
+        }
+      ]
+    },
+    "kal subah kitchen saaf karna hai, aur roz shaam ko 4 logon ka khana": {
+      "action": "submit_intents",
+      "intents": [
+        {
+          "type": "cleaning",
+          "details": "kitchen",
+          "days": ["tuesday"],
+          "time_word": "morning",
+          "people_count": null,
+          "duration_override": null
+        },
+        {
+          "type": "cooking",
+          "details": "dinner",
+          "days": ["daily"],
+          "time_word": "evening",
+          "people_count": 4,
+          "duration_override": null
+        }
+      ]
+    },
+    "cook dinner sometime": {
+      "action": "ask_clarification",
+      "question": "Which day(s) and time would you like dinner cooked?",
+      "missing": ["days", "time"]
+    },
+    "fix my ac tomorrow": {
+      "action": "refuse",
+      "reason_code": "UNSUPPORTED_TASK",
+      "message": "AC repair is not supported. Supported services are cleaning, deep cleaning, laundry, ironing, cooking, and dishwashing."
+    }
+  },
+  "disruption": {
+    "priya called in sick today": {
+      "action": "submit_disruption",
+      "kind": "helper_unavailable",
+      "helper_name": "Priya",
+      "household_name": null,
+      "start_day": "today",
+      "end_day": null,
+      "time_scope": "full_day",
+      "start_time": null,
+      "end_time": null,
+      "delay_minutes": null,
+      "add_task_type": null,
+      "add_details": "",
+      "add_people_count": null
+    },
+    "priya s called in sick today": {
+      "action": "submit_disruption",
+      "kind": "helper_unavailable",
+      "helper_name": "Priya S",
+      "household_name": null,
+      "start_day": "today",
+      "end_day": null,
+      "time_scope": "full_day",
+      "start_time": null,
+      "end_time": null,
+      "delay_minutes": null,
+      "add_task_type": null,
+      "add_details": "",
+      "add_people_count": null
+    }
+  }
+}

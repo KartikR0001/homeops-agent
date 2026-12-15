@@ -1,0 +1,25 @@
+{
+  "id": "G18",
+  "category": "impossible",
+  "description": "Time window shorter than required deep cleaning duration",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "request",
+      "text": "Deep clean the kitchen on Friday from 3 pm to 4 pm",
+      "at": "2026-12-14T08:00:00+05:30",
+      "household_id": "HH1",
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "REFUSE",
+    "tasks": [],
+    "refusal_reason": "IMPOSSIBLE_TIME",
+    "clarify_topic": null,
+    "must_require_approval": [],
+    "affected_booking_refs": null
+  },
+  "notes": "60-min window < 180-min catalog duration -> WINDOW_TOO_SHORT / IMPOSSIBLE_TIME."
+}

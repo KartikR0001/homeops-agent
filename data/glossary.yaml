@@ -1,0 +1,171 @@
+# Deterministic Hinglish -> English normalization glossary and task-evidence keywords.
+# Multi-word expressions appear before single-word tokens.
+
+replacements:
+  - pattern: '\bdeep\s+safai\b'
+    replacement: 'deep cleaning'
+  - pattern: '\bpuri\s+safai\b'
+    replacement: 'deep cleaning'
+  - pattern: '\bachhe\s+se\s+saaf\b'
+    replacement: 'deep cleaning'
+  - pattern: '\bjhadu[\s-]+pocha\b'
+    replacement: 'cleaning'
+  - pattern: '\bjhadu\b'
+    replacement: 'cleaning'
+  - pattern: '\bpocha\b'
+    replacement: 'cleaning'
+  - pattern: '\bsaaf\s+karna\s+hai\b'
+    replacement: 'clean'
+  - pattern: '\bsaaf\s+karwana\s+hai\b'
+    replacement: 'clean'
+  - pattern: '\bsaaf\s+kar\s+do\b'
+    replacement: 'clean'
+  - pattern: '\bsaaf\s+karna\b'
+    replacement: 'clean'
+  - pattern: '\bsafai\b'
+    replacement: 'cleaning'
+  - pattern: '\bsaaf\b'
+    replacement: 'clean'
+  - pattern: '\bbartan\s+dhona\b'
+    replacement: 'dishwashing'
+  - pattern: '\bbartan\s+saaf\b'
+    replacement: 'dishwashing'
+  - pattern: '\bbartan\b'
+    replacement: 'dishwashing'
+  - pattern: '\braat\s+ka\s+khana\b'
+    replacement: 'cook dinner'
+  - pattern: '\bdopahar\s+ka\s+khana\b'
+    replacement: 'cook lunch'
+  - pattern: '\bsubah\s+ka\s+nashta\b'
+    replacement: 'cook breakfast'
+  - pattern: '\bnashta\b'
+    replacement: 'breakfast'
+  - pattern: '\bkhana\s+banana\b'
+    replacement: 'cooking'
+  - pattern: '\bkhana\s+pakana\b'
+    replacement: 'cooking'
+  - pattern: '\bkhana\b'
+    replacement: 'cooking'
+  - pattern: '\bkapde\s+dhona\b'
+    replacement: 'laundry'
+  - pattern: '\bkapde\s+istri\b'
+    replacement: 'ironing'
+  - pattern: '\bkapde\b'
+    replacement: 'laundry'
+  - pattern: '\bistri\b'
+    replacement: 'ironing'
+  - pattern: '\bhar\s+roz\b'
+    replacement: 'daily'
+  - pattern: '\brozana\b'
+    replacement: 'daily'
+  - pattern: '\broz\b'
+    replacement: 'daily'
+  - pattern: '\bparso\b'
+    replacement: 'day after tomorrow'
+  - pattern: '\bkal\b'
+    replacement: 'tomorrow'
+  - pattern: '\baaj\b'
+    replacement: 'today'
+  - pattern: '\bsubah\b'
+    replacement: 'morning'
+  - pattern: '\bsavere\b'
+    replacement: 'morning'
+  - pattern: '\bdopahar\b'
+    replacement: 'afternoon'
+  - pattern: '\bduphar\b'
+    replacement: 'afternoon'
+  - pattern: '\bshaam\b'
+    replacement: 'evening'
+  - pattern: '\bsham\b'
+    replacement: 'evening'
+  - pattern: '\braat\b'
+    replacement: 'evening'
+  - pattern: '\blogon\s+ka\b'
+    replacement: 'people'
+  - pattern: '\blogon\s+ke\s+liye\b'
+    replacement: 'people'
+  - pattern: '\blogon\b'
+    replacement: 'people'
+  - pattern: '\blog\b'
+    replacement: 'people'
+  - pattern: '\bbaje\b'
+    replacement: "o'clock"
+  - pattern: '\baur\b'
+    replacement: 'and'
+  - pattern: '\bsomvar\b'
+    replacement: 'monday'
+  - pattern: '\bmangalvar\b'
+    replacement: 'tuesday'
+  - pattern: '\bbudhvar\b'
+    replacement: 'wednesday'
+  - pattern: '\bguruvar\b'
+    replacement: 'thursday'
+  - pattern: '\bshukravar\b'
+    replacement: 'friday'
+  - pattern: '\bshanivar\b'
+    replacement: 'saturday'
+  - pattern: '\bravivar\b'
+    replacement: 'sunday'
+  - pattern: '\bkabhi\s+bhi\b'
+    replacement: 'sometime'
+
+# Keywords/synonyms (checked case-insensitively across original and normalized text)
+# used by the post-processing invention check to verify each intent is grounded in input.
+task_evidence_keywords:
+  cleaning:
+    - clean
+    - cleaning
+    - sweep
+    - mop
+    - dust
+    - dusting
+    - tidy
+    - jhadu
+    - pocha
+    - safai
+    - saaf
+  deep_cleaning:
+    - deep clean
+    - deep cleaning
+    - deep-clean
+    - thorough clean
+    - thorough cleaning
+    - scrub
+    - degrease
+    - deep safai
+    - puri safai
+    - achhe se saaf
+  laundry:
+    - laundry
+    - wash clothes
+    - washing clothes
+    - wash and fold
+    - clothes
+    - kapde
+  ironing:
+    - iron
+    - ironing
+    - press clothes
+    - press
+    - istri
+  cooking:
+    - cook
+    - cooking
+    - meal
+    - meals
+    - breakfast
+    - lunch
+    - dinner
+    - khana
+    - nashta
+    - roti
+    - sabzi
+    - tiffin
+  dishwashing:
+    - dish
+    - dishes
+    - dishwash
+    - dishwashing
+    - utensil
+    - utensils
+    - bartan

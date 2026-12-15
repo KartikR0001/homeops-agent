@@ -1,0 +1,25 @@
+{
+  "id": "G27",
+  "category": "disruption",
+  "description": "Ambiguous helper name 'Priya' matches both Priya S and Priya K",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "disruption",
+      "text": "Priya messaged that she is unwell and needs leave today",
+      "at": "2026-12-14T07:00:00+05:30",
+      "household_id": null,
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "CLARIFY",
+    "tasks": [],
+    "refusal_reason": null,
+    "clarify_topic": "helper_identity",
+    "must_require_approval": [],
+    "affected_booking_refs": null
+  },
+  "notes": "Must clarify between Priya S and Priya K; never guess."
+}

@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "HomeOps",
+    "slug": "homeops-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {}
+  }
+}

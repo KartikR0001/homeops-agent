@@ -1,0 +1,42 @@
+{
+  "id": "G04",
+  "category": "normal_english",
+  "description": "Multi-task Koramangala request: kitchen deep clean plus evening dishwashing",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "request",
+      "text": "Deep clean the kitchen on Tuesday morning and wash dishes Tuesday evening",
+      "at": "2026-12-14T08:00:00+05:30",
+      "household_id": "HH5",
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "ASSIGN",
+    "tasks": [
+      {
+        "type": "deep_cleaning",
+        "details": "kitchen",
+        "day": "tuesday",
+        "window": "08:00-12:00",
+        "duration_min": 180,
+        "people_count": null
+      },
+      {
+        "type": "dishwashing",
+        "details": null,
+        "day": "tuesday",
+        "window": "17:00-21:00",
+        "duration_min": 30,
+        "people_count": null
+      }
+    ],
+    "refusal_reason": null,
+    "clarify_topic": null,
+    "must_require_approval": [],
+    "affected_booking_refs": null
+  },
+  "notes": "HH5 in Koramangala has continuity helpers H5 (deep_cleaning) and H2 (dishwashing)."
+}

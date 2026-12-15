@@ -1,0 +1,27 @@
+{
+  "id": "S014",
+  "category": "synthetic_disruption",
+  "description": "Synthetic sick-day disruption for Anitha Rao affecting B_SEED_3",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "disruption",
+      "text": "Anitha Rao took emergency sick leave today",
+      "at": "2026-12-15T07:00:00+05:30",
+      "household_id": null,
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "ASSIGN",
+    "tasks": [],
+    "refusal_reason": null,
+    "clarify_topic": null,
+    "must_require_approval": [],
+    "affected_booking_refs": [
+      "B_SEED_3"
+    ]
+  },
+  "notes": "Generated with seed=12345."
+}

@@ -1,0 +1,42 @@
+{
+  "id": "G09",
+  "category": "hinglish",
+  "description": "Hinglish evening cooking for 3 people on Monday and Thursday",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "request",
+      "text": "somvar aur guruvar shaam ko 3 logon ke liye khana banana hai",
+      "at": "2026-12-14T08:00:00+05:30",
+      "household_id": "HH3",
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "ASSIGN",
+    "tasks": [
+      {
+        "type": "cooking",
+        "details": null,
+        "day": "monday",
+        "window": "17:00-21:00",
+        "duration_min": 70,
+        "people_count": 3
+      },
+      {
+        "type": "cooking",
+        "details": null,
+        "day": "thursday",
+        "window": "17:00-21:00",
+        "duration_min": 70,
+        "people_count": 3
+      }
+    ],
+    "refusal_reason": null,
+    "clarify_topic": null,
+    "must_require_approval": [],
+    "affected_booking_refs": null
+  },
+  "notes": "Hinglish weekday names + people count + evening cooking."
+}

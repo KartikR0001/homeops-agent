@@ -1,0 +1,25 @@
+{
+  "id": "G21",
+  "category": "ambiguous",
+  "description": "Ambiguous cooking request with meal and time word but no day",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "request",
+      "text": "Can someone cook lunch for 3 people in the afternoon?",
+      "at": "2026-12-14T08:00:00+05:30",
+      "household_id": "HH2",
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "CLARIFY",
+    "tasks": [],
+    "refusal_reason": null,
+    "clarify_topic": "day",
+    "must_require_approval": [],
+    "affected_booking_refs": null
+  },
+  "notes": "Day is missing; must ask which day(s) rather than guessing weekdays/daily."
+}

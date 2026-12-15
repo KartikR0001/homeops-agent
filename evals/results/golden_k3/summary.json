@@ -1,0 +1,646 @@
+{
+  "total_records": 480,
+  "variants": [
+    {
+      "variant": "rules_only",
+      "runs_completed": 1,
+      "scenarios_per_run": [
+        30
+      ],
+      "metrics": {
+        "pass_rate": {
+          "mean": 0.4667,
+          "std": 0.0
+        },
+        "extraction_precision": {
+          "mean": 0.7143,
+          "std": 0.0
+        },
+        "extraction_recall": {
+          "mean": 0.7143,
+          "std": 0.0
+        },
+        "extraction_f1": {
+          "mean": 0.7143,
+          "std": 0.0
+        },
+        "outcome_accuracy": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "refusal_precision": {
+          "mean": 0.35,
+          "std": 0.0
+        },
+        "refusal_recall": {
+          "mean": 0.7778,
+          "std": 0.0
+        },
+        "clarify_accuracy": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "validity_rate": {
+          "mean": 0.9667,
+          "std": 0.0
+        },
+        "double_booking_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "disruption_churn": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "continuity_rate": {
+          "mean": 0.8314,
+          "std": 0.0
+        },
+        "fairness_max_min_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "approval_recall": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "approval_precision": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "message_fact_pass_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "template_fallback_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "valid_first_try_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "repair_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "validator_rounds": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "p50_latency_ms": {
+          "mean": 5.77,
+          "std": 0.0
+        },
+        "p95_latency_ms": {
+          "mean": 17.212,
+          "std": 0.0
+        },
+        "tokens_per_scenario": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "api_cost_inr": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "variant": "llm_agent",
+      "runs_completed": 3,
+      "scenarios_per_run": [
+        30,
+        30,
+        30
+      ],
+      "metrics": {
+        "pass_rate": {
+          "mean": 0.9,
+          "std": 0.0
+        },
+        "extraction_precision": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "extraction_recall": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "extraction_f1": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "outcome_accuracy": {
+          "mean": 0.9333,
+          "std": 0.0
+        },
+        "refusal_precision": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "refusal_recall": {
+          "mean": 0.8889,
+          "std": 0.0
+        },
+        "clarify_accuracy": {
+          "mean": 0.75,
+          "std": 0.0
+        },
+        "validity_rate": {
+          "mean": 0.9333,
+          "std": 0.0
+        },
+        "double_booking_rate": {
+          "mean": 0.0667,
+          "std": 0.0
+        },
+        "disruption_churn": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "continuity_rate": {
+          "mean": 0.8194,
+          "std": 0.0022
+        },
+        "fairness_max_min_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "approval_recall": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "approval_precision": {
+          "mean": 0.5556,
+          "std": 0.0786
+        },
+        "message_fact_pass_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "template_fallback_rate": {
+          "mean": 0.0952,
+          "std": 0.0389
+        },
+        "valid_first_try_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "repair_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "validator_rounds": {
+          "mean": 0.5667,
+          "std": 0.0
+        },
+        "p50_latency_ms": {
+          "mean": 6863.8733,
+          "std": 360.3028
+        },
+        "p95_latency_ms": {
+          "mean": 17096.8975,
+          "std": 265.0648
+        },
+        "tokens_per_scenario": {
+          "mean": 2465.4889,
+          "std": 1.3755
+        },
+        "api_cost_inr": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "variant": "llm_validator",
+      "runs_completed": 3,
+      "scenarios_per_run": [
+        30,
+        30,
+        30
+      ],
+      "metrics": {
+        "pass_rate": {
+          "mean": 0.9667,
+          "std": 0.0
+        },
+        "extraction_precision": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "extraction_recall": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "extraction_f1": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "outcome_accuracy": {
+          "mean": 0.9667,
+          "std": 0.0
+        },
+        "refusal_precision": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "refusal_recall": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "clarify_accuracy": {
+          "mean": 0.75,
+          "std": 0.0
+        },
+        "validity_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "double_booking_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "disruption_churn": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "continuity_rate": {
+          "mean": 0.8186,
+          "std": 0.0
+        },
+        "fairness_max_min_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "approval_recall": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "approval_precision": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "message_fact_pass_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "template_fallback_rate": {
+          "mean": 0.127,
+          "std": 0.0594
+        },
+        "valid_first_try_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "repair_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "validator_rounds": {
+          "mean": 0.6889,
+          "std": 0.0157
+        },
+        "p50_latency_ms": {
+          "mean": 6356.2183,
+          "std": 80.9359
+        },
+        "p95_latency_ms": {
+          "mean": 18134.489,
+          "std": 806.0127
+        },
+        "tokens_per_scenario": {
+          "mean": 2626.6556,
+          "std": 16.0135
+        },
+        "api_cost_inr": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "variant": "llm_validator_native",
+      "runs_completed": 3,
+      "scenarios_per_run": [
+        30,
+        30,
+        30
+      ],
+      "metrics": {
+        "pass_rate": {
+          "mean": 0.9333,
+          "std": 0.0
+        },
+        "extraction_precision": {
+          "mean": 0.9286,
+          "std": 0.0
+        },
+        "extraction_recall": {
+          "mean": 0.9286,
+          "std": 0.0
+        },
+        "extraction_f1": {
+          "mean": 0.9286,
+          "std": 0.0
+        },
+        "outcome_accuracy": {
+          "mean": 0.9333,
+          "std": 0.0
+        },
+        "refusal_precision": {
+          "mean": 0.9,
+          "std": 0.0
+        },
+        "refusal_recall": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "clarify_accuracy": {
+          "mean": 0.75,
+          "std": 0.0
+        },
+        "validity_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "double_booking_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "disruption_churn": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "continuity_rate": {
+          "mean": 0.8054,
+          "std": 0.0031
+        },
+        "fairness_max_min_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "approval_recall": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "approval_precision": {
+          "mean": 0.3556,
+          "std": 0.0314
+        },
+        "message_fact_pass_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "template_fallback_rate": {
+          "mean": 0.1429,
+          "std": 0.0
+        },
+        "valid_first_try_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "repair_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "validator_rounds": {
+          "mean": 0.7333,
+          "std": 0.0
+        },
+        "p50_latency_ms": {
+          "mean": 8704.075,
+          "std": 370.2838
+        },
+        "p95_latency_ms": {
+          "mean": 24608.366,
+          "std": 688.8534
+        },
+        "tokens_per_scenario": {
+          "mean": 4358.3444,
+          "std": 21.3227
+        },
+        "api_cost_inr": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "variant": "llm_validator_think",
+      "runs_completed": 3,
+      "scenarios_per_run": [
+        30,
+        30,
+        30
+      ],
+      "metrics": {
+        "pass_rate": {
+          "mean": 0.8222,
+          "std": 0.0314
+        },
+        "extraction_precision": {
+          "mean": 0.6905,
+          "std": 0.0673
+        },
+        "extraction_recall": {
+          "mean": 0.6905,
+          "std": 0.0673
+        },
+        "extraction_f1": {
+          "mean": 0.6905,
+          "std": 0.0673
+        },
+        "outcome_accuracy": {
+          "mean": 0.8556,
+          "std": 0.0314
+        },
+        "refusal_precision": {
+          "mean": 0.7067,
+          "std": 0.0461
+        },
+        "refusal_recall": {
+          "mean": 0.963,
+          "std": 0.0524
+        },
+        "clarify_accuracy": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "validity_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "double_booking_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "disruption_churn": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "continuity_rate": {
+          "mean": 0.8166,
+          "std": 0.0031
+        },
+        "fairness_max_min_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "approval_recall": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "approval_precision": {
+          "mean": 0.6667,
+          "std": 0.0
+        },
+        "message_fact_pass_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "template_fallback_rate": {
+          "mean": 0.1323,
+          "std": 0.0499
+        },
+        "valid_first_try_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "repair_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "validator_rounds": {
+          "mean": 0.3667,
+          "std": 0.0272
+        },
+        "p50_latency_ms": {
+          "mean": 29989.3317,
+          "std": 9457.7716
+        },
+        "p95_latency_ms": {
+          "mean": 161563.1392,
+          "std": 13392.5272
+        },
+        "tokens_per_scenario": {
+          "mean": 2521.7,
+          "std": 150.3284
+        },
+        "api_cost_inr": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "variant": "llm_solver",
+      "runs_completed": 3,
+      "scenarios_per_run": [
+        30,
+        30,
+        30
+      ],
+      "metrics": {
+        "pass_rate": {
+          "mean": 0.9667,
+          "std": 0.0
+        },
+        "extraction_precision": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "extraction_recall": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "extraction_f1": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "outcome_accuracy": {
+          "mean": 0.9667,
+          "std": 0.0
+        },
+        "refusal_precision": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "refusal_recall": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "clarify_accuracy": {
+          "mean": 0.75,
+          "std": 0.0
+        },
+        "validity_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "double_booking_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "disruption_churn": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "continuity_rate": {
+          "mean": 0.8186,
+          "std": 0.0
+        },
+        "fairness_max_min_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "approval_recall": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "approval_precision": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "message_fact_pass_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "template_fallback_rate": {
+          "mean": 0.1111,
+          "std": 0.0449
+        },
+        "valid_first_try_rate": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "repair_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "validator_rounds": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "p50_latency_ms": {
+          "mean": 5289.735,
+          "std": 84.3227
+        },
+        "p95_latency_ms": {
+          "mean": 9257.2393,
+          "std": 183.7297
+        },
+        "tokens_per_scenario": {
+          "mean": 1659.4667,
+          "std": 0.4838
+        },
+        "api_cost_inr": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    }
+  ],
+  "checker_agreement": null
+}

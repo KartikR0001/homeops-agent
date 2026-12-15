@@ -1,0 +1,117 @@
+{
+  "id": "G14",
+  "category": "conflicting",
+  "description": "Cross-area bookings separated by only 30 min violate the 45-min travel buffer",
+  "world": {
+    "helpers": [
+      {
+        "id": "H_CROSS",
+        "name": "Meena Kumari",
+        "skills": [
+          "cooking"
+        ],
+        "areas": [
+          "HSR Layout",
+          "Koramangala"
+        ],
+        "working_hours": {
+          "0": {
+            "start": "12:00:00",
+            "end": "18:00:00"
+          },
+          "1": {
+            "start": "12:00:00",
+            "end": "18:00:00"
+          },
+          "2": {
+            "start": "12:00:00",
+            "end": "18:00:00"
+          },
+          "3": {
+            "start": "12:00:00",
+            "end": "18:00:00"
+          },
+          "4": {
+            "start": "12:00:00",
+            "end": "18:00:00"
+          },
+          "5": {
+            "start": "12:00:00",
+            "end": "18:00:00"
+          },
+          "6": {
+            "start": "12:00:00",
+            "end": "18:00:00"
+          }
+        },
+        "daily_cap_minutes": 360
+      }
+    ],
+    "households": [
+      {
+        "id": "HH1",
+        "name": "Sharma Family",
+        "area": "HSR Layout",
+        "address_label": "HSR S2"
+      },
+      {
+        "id": "HH5",
+        "name": "Reddy Villa",
+        "area": "Koramangala",
+        "address_label": "Kora 4B"
+      }
+    ],
+    "history": [
+      {
+        "household_id": "HH1",
+        "helper_id": "H_CROSS",
+        "times_served": 3
+      },
+      {
+        "household_id": "HH5",
+        "helper_id": "H_CROSS",
+        "times_served": 3
+      }
+    ],
+    "tasks": [],
+    "bookings": []
+  },
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "request",
+      "text": "Cook lunch for 2 on Thursday from 1 pm to 2 pm",
+      "at": "2026-12-14T08:00:00+05:30",
+      "household_id": "HH1",
+      "approval_index": 0
+    },
+    {
+      "type": "request",
+      "text": "Cook lunch for 2 on Thursday from 2:30 pm to 3:30 pm",
+      "at": "2026-12-14T08:05:00+05:30",
+      "household_id": "HH5",
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": [
+      "ASSIGN",
+      "REFUSE"
+    ],
+    "tasks": [
+      {
+        "type": "cooking",
+        "details": "lunch",
+        "day": "thursday",
+        "window": "13:00-14:00",
+        "duration_min": 60,
+        "people_count": 2
+      }
+    ],
+    "refusal_reason": "NO_VALID_ASSIGNMENT",
+    "clarify_topic": null,
+    "must_require_approval": [],
+    "affected_booking_refs": null
+  },
+  "notes": "14:00->14:30 is 30 min gap across HSR->Koramangala; AGENTS.md requires 45 min."
+}

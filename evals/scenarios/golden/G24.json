@@ -1,0 +1,27 @@
+{
+  "id": "G24",
+  "category": "disruption",
+  "description": "Helper unavailable afternoon only on Friday (Rekha Patil, affects B_SEED_6)",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "disruption",
+      "text": "Rekha Patil has a doctor appointment and is unavailable this afternoon",
+      "at": "2026-12-18T09:00:00+05:30",
+      "household_id": null,
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "ASSIGN",
+    "tasks": [],
+    "refusal_reason": null,
+    "clarify_topic": null,
+    "must_require_approval": [],
+    "affected_booking_refs": [
+      "B_SEED_6"
+    ]
+  },
+  "notes": "Part-day afternoon unavailability on Friday affects B_SEED_6 (12:30-13:30) with 0 churn."
+}

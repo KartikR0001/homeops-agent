@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+dist/
+build/
+
+# Environments & DB
+.env
+*.db
+*.sqlite
+*.sqlite3
+
+# Traces & caches
+traces/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS
+.DS_Store
+
+# JS / Web / Mobile / Playwright
+node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+mobile/.expo/
+mobile/dist/
+
+# Extra
+.env.*
+!.env.example
+.coverage
+.hypothesis/
+*.tsbuildinfo
+.claude/
+web/.vite/
+
+# Personal notes (never published)
+private/

@@ -1,0 +1,34 @@
+{
+  "id": "S185",
+  "category": "synthetic_english",
+  "description": "Synthetic synthetic_english: cleaning for HH8 on friday morning",
+  "world": "seed:42",
+  "week_start": "2026-12-14",
+  "steps": [
+    {
+      "type": "request",
+      "text": "Clean the kitchen on Friday morning",
+      "at": "2026-12-14T08:00:00+05:30",
+      "household_id": "HH8",
+      "approval_index": 0
+    }
+  ],
+  "expected": {
+    "outcome": "ASSIGN",
+    "tasks": [
+      {
+        "type": "cleaning",
+        "details": "kitchen",
+        "day": "friday",
+        "window": "08:00-12:00",
+        "duration_min": 60,
+        "people_count": null
+      }
+    ],
+    "refusal_reason": null,
+    "clarify_topic": null,
+    "must_require_approval": [],
+    "affected_booking_refs": null
+  },
+  "notes": "Generated with seed=12345."
+}

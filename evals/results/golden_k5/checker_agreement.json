@@ -1,0 +1,23 @@
+{
+  "run_id": "golden_k5",
+  "sample_size": 10,
+  "labeled_count": 10,
+  "agreements": 9,
+  "agreement_rate": 0.9,
+  "cohens_kappa": 0.8,
+  "confusion": {
+    "tp": 4,
+    "tn": 5,
+    "fp": 1,
+    "fn": 0
+  },
+  "disagreements": [
+    {
+      "scenario_id": "G26",
+      "variant": "llm_validator_think",
+      "auto_pass": true,
+      "human_pass": false,
+      "human_notes": "Outcome correct, but the household message is wrong: it says 'No replacement helper available. Apologies for the inconvenience' for a household cancellation and does not name the day. Fact check only covers names, days and times."
+    }
+  ]
+}

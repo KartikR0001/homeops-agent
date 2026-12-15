@@ -1,0 +1,38 @@
+# Local LLM configuration for HomeOps Agent (Qwen3 8B via Ollama).
+# Model tag, context size, sampling, thinking mode, tool mode, and timeouts live here — never hardcoded.
+
+model: "qwen3:8b"
+model_q8: "qwen3:8b-q8_0"
+base_url: "http://localhost:11434"
+num_ctx: 8192
+timeout_seconds: 120.0
+max_retries: 1
+keep_alive: "15m"
+context_warn_threshold: 0.85
+
+# Assignment tool mode: "prefetch" (default, small-model friendly) or "native" (comparison).
+tool_mode: "prefetch"
+
+# Qwen3 model card recommended sampling parameters per mode (never greedy with thinking on).
+sampling:
+  thinking:
+    temperature: 0.6
+    top_p: 0.95
+    top_k: 20
+    min_p: 0.0
+  non_thinking:
+    temperature: 0.7
+    top_p: 0.8
+    top_k: 20
+    min_p: 0.0
+
+# Per-step thinking mode (chosen from evals/results/ladder.json measurements).
+steps:
+  understand:
+    think: false
+  assign:
+    think: false
+  outbox:
+    think: false
+  disruption:
+    think: false

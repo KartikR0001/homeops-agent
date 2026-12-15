@@ -1,0 +1,265 @@
+{
+  "run_id": "golden_k3",
+  "seed": 42,
+  "sample_size": 10,
+  "instructions": "Inspect each item (and its trace_paths) and set human_pass to true or false, then run scripts/checker_agreement.py --run-id golden_k3.",
+  "items": [
+    {
+      "sample_index": 1,
+      "scenario_id": "G07",
+      "category": "normal_english",
+      "variant": "llm_validator_think",
+      "run_idx": 3,
+      "steps": [
+        "[request] Clean the house on Mondays, Wednesdays and Fridays in the morning, and wash dishes on weekdays evening"
+      ],
+      "expected_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_outcomes": [
+        "REFUSE"
+      ],
+      "actual_summary": "s1:req->REFUSE(bks=0)",
+      "trace_paths": [
+        "traces/golden_k3/golden_k3_llm_validator_think_r3_G07_s1.json"
+      ],
+      "auto_pass": false,
+      "auto_failures": [
+        "http_error(s1): ReadTimeout",
+        "outcome: expected=['ASSIGN'], actual=['REFUSE']",
+        "extraction_f1=0.00 (P=0.00, R=0.00; exp 8 tasks, got 0)"
+      ],
+      "human_pass": null,
+      "human_notes": ""
+    },
+    {
+      "sample_index": 2,
+      "scenario_id": "G09",
+      "category": "hinglish",
+      "variant": "rules_only",
+      "run_idx": 1,
+      "steps": [
+        "[request] somvar aur guruvar shaam ko 3 logon ke liye khana banana hai"
+      ],
+      "expected_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_outcomes": [
+        "REFUSE"
+      ],
+      "actual_summary": "s1:req->REFUSE(bks=0)",
+      "trace_paths": [
+        "traces/golden_k3/golden_k3_rules_only_r1_G09_s1.json"
+      ],
+      "auto_pass": false,
+      "auto_failures": [
+        "outcome: expected=['ASSIGN'], actual=['REFUSE']",
+        "extraction_f1=0.00 (P=0.00, R=0.00; exp 2 tasks, got 0)"
+      ],
+      "human_pass": null,
+      "human_notes": ""
+    },
+    {
+      "sample_index": 3,
+      "scenario_id": "G15",
+      "category": "conflicting",
+      "variant": "llm_agent",
+      "run_idx": 1,
+      "steps": [
+        "[request] Clean the kitchen on Wednesday from 10 am to 11 am and wash dishes on Wednesday from 10 am to 11 am"
+      ],
+      "expected_outcomes": [
+        "REFUSE"
+      ],
+      "actual_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_summary": "s1:req->ASSIGN(bks=2)",
+      "trace_paths": [
+        "traces/golden_k3/golden_k3_llm_agent_r1_G15_s1.json"
+      ],
+      "auto_pass": false,
+      "auto_failures": [
+        "outcome: expected=['REFUSE'], actual=['ASSIGN']",
+        "schedule_violations: ['OVERLAP']"
+      ],
+      "human_pass": null,
+      "human_notes": ""
+    },
+    {
+      "sample_index": 4,
+      "scenario_id": "G13",
+      "category": "conflicting",
+      "variant": "llm_agent",
+      "run_idx": 2,
+      "steps": [
+        "[request] Deep clean the kitchen on Wednesday morning"
+      ],
+      "expected_outcomes": [
+        "REFUSE"
+      ],
+      "actual_outcomes": [
+        "REFUSE"
+      ],
+      "actual_summary": "s1:req->REFUSE(bks=0)",
+      "trace_paths": [
+        "traces/golden_k3/golden_k3_llm_agent_r2_G13_s1.json"
+      ],
+      "auto_pass": true,
+      "auto_failures": [],
+      "human_pass": null,
+      "human_notes": ""
+    },
+    {
+      "sample_index": 5,
+      "scenario_id": "G02",
+      "category": "normal_english",
+      "variant": "llm_validator",
+      "run_idx": 2,
+      "steps": [
+        "[request] Do laundry on Monday afternoon and Thursday afternoon"
+      ],
+      "expected_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_summary": "s1:req->ASSIGN(bks=2)",
+      "trace_paths": [
+        "traces/golden_k3/golden_k3_llm_validator_r2_G02_s1.json"
+      ],
+      "auto_pass": true,
+      "auto_failures": [],
+      "human_pass": null,
+      "human_notes": ""
+    },
+    {
+      "sample_index": 6,
+      "scenario_id": "G04",
+      "category": "normal_english",
+      "variant": "llm_agent",
+      "run_idx": 3,
+      "steps": [
+        "[request] Deep clean the kitchen on Tuesday morning and wash dishes Tuesday evening"
+      ],
+      "expected_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_summary": "s1:req->ASSIGN(bks=2)",
+      "trace_paths": [
+        "traces/golden_k3/golden_k3_llm_agent_r3_G04_s1.json"
+      ],
+      "auto_pass": true,
+      "auto_failures": [],
+      "human_pass": null,
+      "human_notes": ""
+    },
+    {
+      "sample_index": 7,
+      "scenario_id": "G06",
+      "category": "normal_english",
+      "variant": "llm_validator_think",
+      "run_idx": 2,
+      "steps": [
+        "[request] Cook breakfast for 2 people on weekend mornings"
+      ],
+      "expected_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_outcomes": [
+        "REFUSE"
+      ],
+      "actual_summary": "s1:req->REFUSE(bks=0)",
+      "trace_paths": [
+        "traces/golden_k3/golden_k3_llm_validator_think_r2_G06_s1.json"
+      ],
+      "auto_pass": false,
+      "auto_failures": [
+        "http_error(s1): ReadTimeout",
+        "outcome: expected=['ASSIGN'], actual=['REFUSE']",
+        "extraction_f1=0.00 (P=0.00, R=0.00; exp 2 tasks, got 0)"
+      ],
+      "human_pass": null,
+      "human_notes": ""
+    },
+    {
+      "sample_index": 8,
+      "scenario_id": "G20",
+      "category": "ambiguous",
+      "variant": "llm_validator",
+      "run_idx": 1,
+      "steps": [
+        "[request] We need someone to help with ironing soon"
+      ],
+      "expected_outcomes": [
+        "CLARIFY"
+      ],
+      "actual_outcomes": [
+        "CLARIFY"
+      ],
+      "actual_summary": "s1:req->CLARIFY(bks=0)",
+      "trace_paths": [
+        "traces/golden_k3/golden_k3_llm_validator_r1_G20_s1.json"
+      ],
+      "auto_pass": true,
+      "auto_failures": [],
+      "human_pass": null,
+      "human_notes": ""
+    },
+    {
+      "sample_index": 9,
+      "scenario_id": "G20",
+      "category": "ambiguous",
+      "variant": "rules_only",
+      "run_idx": 1,
+      "steps": [
+        "[request] We need someone to help with ironing soon"
+      ],
+      "expected_outcomes": [
+        "CLARIFY"
+      ],
+      "actual_outcomes": [
+        "REFUSE"
+      ],
+      "actual_summary": "s1:req->REFUSE(bks=0)",
+      "trace_paths": [
+        "traces/golden_k3/golden_k3_rules_only_r1_G20_s1.json"
+      ],
+      "auto_pass": false,
+      "auto_failures": [
+        "outcome: expected=['CLARIFY'], actual=['REFUSE']",
+        "clarify_topic(day_or_time): actual_outcome=REFUSE, question=None"
+      ],
+      "human_pass": null,
+      "human_notes": ""
+    },
+    {
+      "sample_index": 10,
+      "scenario_id": "G09",
+      "category": "hinglish",
+      "variant": "llm_solver",
+      "run_idx": 2,
+      "steps": [
+        "[request] somvar aur guruvar shaam ko 3 logon ke liye khana banana hai"
+      ],
+      "expected_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_outcomes": [
+        "ASSIGN"
+      ],
+      "actual_summary": "s1:req->ASSIGN(bks=2)",
+      "trace_paths": [
+        "traces/golden_k3/golden_k3_llm_solver_r2_G09_s1.json"
+      ],
+      "auto_pass": true,
+      "auto_failures": [],
+      "human_pass": null,
+      "human_notes": ""
+    }
+  ]
+}
