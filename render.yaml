@@ -1,0 +1,22 @@
+# Render Blueprint: the scripted demo API (DEMO_MODE=1). No model, no secrets, no paid plan.
+# The free plan sleeps when idle and loses its SQLite file, so the world reseeds on every start.
+services:
+  - type: web
+    name: homeops-agent-api
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: checksPass
+    buildCommand: pip install .
+    # Render's proxy sets X-Forwarded-For. Trusting it keeps the rate limit per visitor.
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.11"
+      - key: DEMO_MODE
+        value: "1"
+      # The Vercel URL, with no trailing slash. Render asks for it when the Blueprint is created.
+      - key: CORS_ORIGINS
+        sync: false

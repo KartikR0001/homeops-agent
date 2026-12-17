@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   api,
+  IS_HOSTED_API,
   type ApprovalRequest,
   type DisruptionAgentResponse,
   type HealthResponse,
@@ -9,6 +10,11 @@ import {
   type ScheduleBookingItem,
   type ScheduleResponse,
 } from "./api";
+
+// A free host sleeps when idle and needs about a minute to wake.
+const WAKE_NOTICE_MS = 2_500;
+const WAKE_RETRY_MS = 4_000;
+const WAKE_LIMIT_MS = 120_000;
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
@@ -70,6 +76,7 @@ export function App() {
   const [thinking, setThinking] = useState(false);
   const [demoLog, setDemoLog] = useState<string[]>([]);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [waking, setWaking] = useState(false);
 
   const refreshAll = useCallback(async () => {
     const [h, sc, ap, ob] = await Promise.all([
@@ -85,9 +92,34 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    refreshAll().catch((err: unknown) => {
-      setErrorMsg(err instanceof Error ? err.message : String(err));
-    });
+    let cancelled = false;
+    let retryTimer: number | undefined;
+    const startedAt = Date.now();
+    const noticeTimer = window.setTimeout(() => {
+      if (!cancelled && IS_HOSTED_API) setWaking(true);
+    }, WAKE_NOTICE_MS);
+
+    async function load() {
+      try {
+        await refreshAll();
+      } catch (err: unknown) {
+        if (cancelled) return;
+        if (IS_HOSTED_API && Date.now() - startedAt < WAKE_LIMIT_MS) {
+          retryTimer = window.setTimeout(load, WAKE_RETRY_MS);
+          return;
+        }
+        setErrorMsg(err instanceof Error ? err.message : String(err));
+      }
+      window.clearTimeout(noticeTimer);
+      if (!cancelled) setWaking(false);
+    }
+    void load();
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(noticeTimer);
+      window.clearTimeout(retryTimer);
+    };
   }, [refreshAll]);
 
   async function handleSubmitRequest(e: React.FormEvent) {
@@ -231,12 +263,18 @@ export function App() {
             type="button"
             className="btn-primary"
             onClick={handlePlayDemo}
-            disabled={thinking}
+            disabled={thinking || !health}
           >
             Play demo
           </button>
         </div>
       </header>
+
+      {waking && (
+        <div className="wake-banner" role="status">
+          Waking the demo server. It sleeps when idle, so this can take about a minute.
+        </div>
+      )}
 
       {errorMsg && (
         <div className="error-banner" role="alert">
