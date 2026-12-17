@@ -102,6 +102,8 @@ export interface HealthResponse {
 const API_BASE =
   (import.meta.env.VITE_API_BASE_URL as string | undefined) || "http://127.0.0.1:8000";
 
+export const IS_HOSTED_API = !/^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(API_BASE);
+
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     headers: { "Content-Type": "application/json" },
