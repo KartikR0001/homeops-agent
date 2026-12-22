@@ -85,7 +85,7 @@ class ExpectedTask(BaseModel):
 
 
 class ScenarioExpected(BaseModel):
-    """Ground-truth expectations authored strictly from AGENTS.md domain rules."""
+    """Ground-truth expectations authored strictly from DOMAIN_RULES.md."""
 
     outcome: AgentOutcome | list[AgentOutcome]
     tasks: list[ExpectedTask] = Field(default_factory=list)

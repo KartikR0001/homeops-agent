@@ -3,7 +3,7 @@
 ## 2026-12-14 — Phase 1: Skeleton, Domain Models, Catalog, and Seed World
 
 ### What was built
-- Created `AGENTS.md` and `CLAUDE.md` with project context and engineering rules.
+- Wrote down the project context, domain rules and engineering rules (domain rules are in `DOMAIN_RULES.md`).
 - Scaffolded repository layout: `homeops/` (`models.py`, `db.py`, `catalog.py`, `seed.py`, `constraints.py` stub, `time_rules.py` stub, `llm/`, `agent/`), `evals/` (`scenarios/`, `results/`, `harness.py` stub), `api/`, `web/`, `prompts/`, `tests/`, `traces/` (gitignored).
 - Added project tooling and infra: `pyproject.toml` (ruff, pytest, mypy strict), `Makefile` (`install`, `lint`, `typecheck`, `test`, `seed`, `db-up`), `docker-compose.yml` (PostgreSQL 16), `.env.example`, `.gitignore`, `.github/workflows/ci.yml`, and `README.md`.
 - Implemented Pydantic v2 domain models in `homeops/models.py` using Python `StrEnum`, timezone-aware datetime validators, and interval order validation (`end > start`).
@@ -21,7 +21,7 @@
 ### What was built
 - Implemented `homeops/constraints.py` as pure functions over `WorldState` and `Schedule` (Pydantic snapshots) with all 10 hard-constraint checks (`OVERLAP`, `TRAVEL_BUFFER`, `SKILL_MISMATCH`, `AREA_NOT_SERVED`, `OUTSIDE_WINDOW`, `OUTSIDE_WORKING_HOURS`, `DAILY_CAP_EXCEEDED`, `DURATION_MISMATCH`, `UNKNOWN_HELPER`, `UNKNOWN_TASK`) aggregated in `validate_schedule`.
 - Implemented soft metrics (`continuity_rate`, `fairness`) and change analysis (`schedule_diff`, `churn`) ignoring cancelled bookings.
-- Implemented `homeops/policy.py` with `approval_reasons(before_booking, after_booking, history)` and `schedule_approval_reasons(...)` enforcing all four `AGENTS.md` approval gate rules (`HELPER_MOVED_HOUSEHOLD`, `TIME_SHIFT_OVER_2H`, `NEW_HELPER_FOR_HOUSEHOLD`, `TASK_DROPPED`).
+- Implemented `homeops/policy.py` with `approval_reasons(before_booking, after_booking, history)` and `schedule_approval_reasons(...)` enforcing all four `DOMAIN_RULES.md` approval gate rules (`HELPER_MOVED_HOUSEHOLD`, `TIME_SHIFT_OVER_2H`, `NEW_HELPER_FOR_HOUSEHOLD`, `TASK_DROPPED`).
 - Added unit, boundary, and `hypothesis` property-based tests in `tests/test_constraints.py` and `tests/test_policy.py` with `pytest-cov` reporting.
 - Added the "Constraint engine" section to `DECISIONS.md`.
 

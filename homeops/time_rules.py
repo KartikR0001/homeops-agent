@@ -19,7 +19,7 @@ IST = ZoneInfo("Asia/Kolkata")
 
 
 class TimeWord(StrEnum):
-    """Fixed time-of-day windows from AGENTS.md."""
+    """Fixed time-of-day windows from DOMAIN_RULES.md."""
 
     MORNING = "morning"
     AFTERNOON = "afternoon"

@@ -8,7 +8,7 @@
 
 ### 2. `Area` enum includes `BTM Layout` with no seeded helpers
 - **Decision**: Define `HSR Layout`, `Koramangala`, and `BTM Layout` in `Area`, while seeding helpers only in `HSR Layout` and `Koramangala`.
-- **Reason**: Matches the Bengaluru scope in `AGENTS.md` and allows deterministic testing of `REFUSE` outcomes when a request arrives from an unserved area (`BTM Layout`).
+- **Reason**: Matches the Bengaluru scope in `DOMAIN_RULES.md` and allows deterministic testing of `REFUSE` outcomes when a request arrives from an unserved area (`BTM Layout`).
 
 ### 3. `TZDateTime` SQLAlchemy `TypeDecorator` for SQLite/Postgres parity
 - **Decision**: Store all datetimes in UTC via a custom `TZDateTime` `TypeDecorator` and restore them with `Asia/Kolkata` (`IST`) tzinfo on read.
@@ -45,11 +45,11 @@
 ## 2026-12-14 — Time Expansion & Rules-Only Baseline
 
 ### 9. Deterministic `TaskIntent` expansion (`homeops/time_rules.py`)
-- **Decision**: Separate intent extraction (`TaskIntent`) from calendar math (`expand_intent(intent, week_start, catalog)`). `expand_intent` enforces a Monday `week_start`, maps fixed `AGENTS.md` time words (`morning` 08:00–12:00, `afternoon` 12:00–16:00, `evening` 17:00–21:00) and weekday/recurrence tokens into `Asia/Kolkata` dated `Task`s for that single week only, and raises typed `WindowTooShortError` (`code="WINDOW_TOO_SHORT"`) when the window is shorter than the resolved task duration.
+- **Decision**: Separate intent extraction (`TaskIntent`) from calendar math (`expand_intent(intent, week_start, catalog)`). `expand_intent` enforces a Monday `week_start`, maps fixed `DOMAIN_RULES.md` time words (`morning` 08:00–12:00, `afternoon` 12:00–16:00, `evening` 17:00–21:00) and weekday/recurrence tokens into `Asia/Kolkata` dated `Task`s for that single week only, and raises typed `WindowTooShortError` (`code="WINDOW_TOO_SHORT"`) when the window is shorter than the resolved task duration.
 - **Reason**: Keeps date arithmetic out of both the rules parser and the upcoming small LLM (Qwen3 8B), preventing calendar hallucinations and rejecting impossible windows before scheduling.
 
 ### 10. Rules-only baseline scope and known limitations (`homeops/baseline/`)
-- **Decision**: Build a fair, keyword+regex English parser (`parser.py`) paired with a greedy assigner (`assigner.py`) that strictly delegates all feasibility checks to `homeops.constraints.validate_schedule()`, wrapped in `run_baseline(...) -> AgentResult`. When a clause has explicit days but no time-of-day or meal keyword (e.g. `"laundry Tuesdays and Fridays"`), the parser uses the full `AGENTS.md` service window (`08:00–21:00`); meal keywords imply their standard window (`breakfast` -> morning, `lunch` -> afternoon, `dinner` -> evening).
+- **Decision**: Build a fair, keyword+regex English parser (`parser.py`) paired with a greedy assigner (`assigner.py`) that strictly delegates all feasibility checks to `homeops.constraints.validate_schedule()`, wrapped in `run_baseline(...) -> AgentResult`. When a clause has explicit days but no time-of-day or meal keyword (e.g. `"laundry Tuesdays and Fridays"`), the parser uses the full `DOMAIN_RULES.md` service window (`08:00–21:00`); meal keywords imply their standard window (`breakfast` -> morning, `lunch` -> afternoon, `dinner` -> evening).
 - **What the baseline cannot handle (intentionally, to measure real LLM value in evals)**:
   - **Hinglish & code-mixed requests** (e.g. `"Kal subah kitchen safai karna hai"`, `"shaam ko 4 logon ka khana"`): rejected as `UNPARSEABLE`.
   - **Ambiguity / clarification** (e.g. `"cook dinner sometime"`, `"clean whenever free"`, missing day specifiers): baseline has no `CLARIFY` path and refuses with `UNPARSEABLE`.
@@ -101,7 +101,7 @@
 ## 2026-12-15 — Evaluation Harness, Golden & Synthetic Suites, and Checker Audit
 
 ### 18. Single-source-of-truth evaluation without pinning helper assignments (`evals/harness.py`, `evals/schema.py`)
-- **Decision**: Use 30 golden scenarios written by me (`evals/scenarios/golden/G01.json..G30.json`) strictly from `AGENTS.md` domain rules (zero overlap with Phase 3 probes or prompt examples) and a seeded 200-scenario synthetic generator (`evals/generate.py`) kept strictly separate from golden in every report. Never require an exact helper assignment; score validity, double-booking rate, continuity, fairness, and disruption churn directly through `homeops/constraints.py` and outbox factuality through `homeops/agent/outbox.py`.
+- **Decision**: Use 30 golden scenarios written by me (`evals/scenarios/golden/G01.json..G30.json`) strictly from `DOMAIN_RULES.md` (zero overlap with Phase 3 probes or prompt examples) and a seeded 200-scenario synthetic generator (`evals/generate.py`) kept strictly separate from golden in every report. Never require an exact helper assignment; score validity, double-booking rate, continuity, fairness, and disruption churn directly through `homeops/constraints.py` and outbox factuality through `homeops/agent/outbox.py`.
 - **Reason**: Many valid helper assignments exist for a given schedule. Evaluating through the exact same deterministic constraint functions used at runtime guarantees zero drift between runtime invariants and reported benchmark numbers.
 
 ### 19. Local-first incremental evaluation with `--resume`, `EVAL_MAX_MINUTES`, and human checker audit

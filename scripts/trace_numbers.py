@@ -33,7 +33,7 @@ RESULTS = ROOT / "evals" / "results"
 
 # Explicit, labelled values that are not eval results. Keep this short.
 CONFIG: dict[float, str] = {
-    8: "model size in the Qwen3 8B name (CLAUDE.md)",
+    8: "model size in the Qwen3 8B name (config/llm.yaml)",
     8000: "config: API port",
     5173: "config: web dev port",
     11434: "config: Ollama port",
@@ -44,7 +44,7 @@ CONFIG: dict[float, str] = {
     3.12: "config: uv Python version",
     200: "config: synthetic count (Makefile)",
     120: "config: timeout_seconds (config/llm.yaml)",
-    2: "approval rule: start shift over 2 hours (CLAUDE.md)",
+    2: "approval rule: start shift over 2 hours (DOMAIN_RULES.md)",
 }
 
 

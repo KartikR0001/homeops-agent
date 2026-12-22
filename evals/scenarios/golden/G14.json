@@ -113,5 +113,5 @@
     "must_require_approval": [],
     "affected_booking_refs": null
   },
-  "notes": "14:00->14:30 is 30 min gap across HSR->Koramangala; AGENTS.md requires 45 min."
+  "notes": "14:00->14:30 is 30 min gap across HSR->Koramangala; DOMAIN_RULES.md requires 45 min."
 }

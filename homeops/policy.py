@@ -1,7 +1,7 @@
 """Deterministic human-approval gate rules for HomeOps Agent.
 
 Pure functions only: no database access, no LLM calls, no I/O.
-Rules mirror AGENTS.md exactly (never delegated to LLM judgment).
+Rules mirror DOMAIN_RULES.md exactly (never delegated to LLM judgment).
 """
 
 from __future__ import annotations
@@ -58,7 +58,7 @@ def approval_reasons(
 ) -> list[ApprovalReason]:
     """Return all approval rule codes triggered by transitioning before_booking -> after_booking.
 
-    Rules (from AGENTS.md):
+    Rules (from DOMAIN_RULES.md):
     - HELPER_MOVED_HOUSEHOLD: a helper moves to a different household than originally planned.
     - TIME_SHIFT_OVER_2H: a booking's start time shifts by strictly more than 2 hours.
     - NEW_HELPER_FOR_HOUSEHOLD: a household gets a helper it has never had before.

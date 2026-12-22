@@ -36,7 +36,6 @@ mobile/dist/
 .coverage
 .hypothesis/
 *.tsbuildinfo
-.claude/
 web/.vite/
 
 # Personal notes (never published)
