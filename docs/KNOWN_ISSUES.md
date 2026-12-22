@@ -1,6 +1,6 @@
 # Known issues
 
-Things I know are weak or unfinished in the evidence behind the README. None of them were fixed in Phase 9, which did not change agent, prompt, constraint or eval code.
+Things I know are weak or unfinished in the evidence behind the README. None of them are fixed yet.
 
 1. **The number tracer can match the wrong source.** `scripts/trace_numbers.py` checks that a number in the README equals some value in `evals/results/`. It does not check that it is the right value. A percentage can match a different metric that happens to have the same value, and a bare count can match a derived figure by coincidence. It catches typos and stale numbers. It does not prove a sentence cites the correct row.
 2. **The G08 native prompt is close to the context limit.** In `llm_validator_native`, the assign prompt for G08 was 7,881 tokens against `num_ctx=8192` (from the local traces in `traces/golden_k5/`, which are not committed). The model may have been truncated or crowded, so the explanation "the tool loop repeats the same slot" is a hypothesis. I did not rerun native with a larger context. The "prefetch beats native" finding leans on this scenario.

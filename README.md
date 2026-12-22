@@ -162,12 +162,11 @@ These are real entries from [evals/results/golden_k5/failures.md](evals/results/
 
 ## How I built this
 
-I built it over two days (the dated entries in [BUILD_LOG.md](BUILD_LOG.md) are 2026-12-14 and 2026-12-15). Each entry in the log describes a phase: domain models and seed world, constraint engine, time rules and baseline, the local LLM layer, the assignment agent, disruptions, the eval harness, the API with the web and mobile apps, and the CP-SAT solver.
+I built it over two days, 2026-12-14 and 2026-12-15. [BUILD_LOG.md](BUILD_LOG.md) has a short note per phase, with what went wrong in each.
 
 - **AI tools**: I used AI coding tools during development. I wrote the 30 golden scenarios myself, and every phase was checked with lint, type checks and tests.
-- **Gates**: the log says each phase was checked with `ruff`, `mypy` and offline `pytest` using `FakeLLMClient`, and the constraint engine also has `hypothesis` property tests. CI runs lint, mypy, pytest and the number tracer.
-- **Caught or fixed along the way (from BUILD_LOG.md)**: SQLite dropping time zones (fixed with a `TZDateTime` type), a small-model habit of inventing a `duration_override` (stripped in code), twelve-hour and twenty-four-hour times in outbox fact checks, two golden scenarios whose approval expectations had to match the seed history, and SQLite threading in the Playwright run.
-- **Not done**: the mobile app (Expo) is built per the log, but I have not shown it running. The 200-scenario synthetic suite has not been run, and the checker audit covers only 10 outputs.
+- **Tests**: they run offline with `FakeLLMClient`, and the constraint engine also has `hypothesis` property tests. CI runs lint, mypy, pytest and the number tracer.
+- **Not done**: I have not shown the mobile app (Expo) running. The 200-scenario synthetic suite has not been run, and the checker audit covers only 10 outputs.
 
 ## Run it locally
 
@@ -176,7 +175,7 @@ I built it over two days (the dated entries in [BUILD_LOG.md](BUILD_LOG.md) are 
    make install
    make lint typecheck test
    ```
-   The unit tests use `FakeLLMClient` and pass with Ollama stopped. The tracer counts them as 77.
+   The unit tests use `FakeLLMClient` and pass with Ollama stopped.
 2. Install Ollama and pull the model:
    ```bash
    brew install ollama
